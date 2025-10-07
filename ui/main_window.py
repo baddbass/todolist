@@ -21,7 +21,7 @@ class ToDoGUI(tk.Tk):
         self._bind_keys()
         self.refresh()
 
-    # ----- UI construction -----
+   
     def _build_style(self):
         style = ttk.Style(self)
         try:
@@ -94,13 +94,13 @@ class ToDoGUI(tk.Tk):
         self.bind("<Control-k>", lambda e: self.clear_completed())
         self.bind("<Control-q>", lambda e: self.quit())
 
-    # ----- helpers -----
+    
     def _selected_index(self):
         sel = self.tree.selection()
         if not sel:
             return None
         iid = sel[0]
-        # We store the source index in the "text" field (tree column #0)
+        
         value = self.tree.item(iid, "text")
         try:
             return int(value)
@@ -119,13 +119,13 @@ class ToDoGUI(tk.Tk):
             status = "✔ Done" if t["done"] else "• Pending"
             tag = "done" if t["done"] else "pending"
             iid = self.tree.insert("", "end", values=(t["task"], status), tags=(tag,))
-            # store original index (hidden) for mapping selection -> store index
+            
             self.tree.item(iid, text=str(idx))
 
         self.tree.tag_configure("done", foreground="#2e7d32")
         self.tree.tag_configure("pending", foreground="#c62828")
 
-    # ----- actions -----
+   
     def add_task(self):
         text = self.entry_var.get().strip()
         if not text:
@@ -177,7 +177,7 @@ class ToDoGUI(tk.Tk):
             self.store.clear_completed()
             self.refresh()
 
-    # ----- file ops -----
+    
     def open_store(self):
         path = filedialog.askopenfilename(
             title="Open tasks file",
@@ -185,7 +185,7 @@ class ToDoGUI(tk.Tk):
         )
         if not path:
             return
-        # swap the underlying store file and reload
+       
         self.store.filename = path
         self.store.load()
         self.refresh()
